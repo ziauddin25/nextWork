@@ -11,7 +11,7 @@ global execution context: have 2 phase:
 যখন JS ফাইল চালু হয়, সবার আগে GEC তৈরি হয়
 
 মাত্র একটা GEC থাকে পুরো প্রোগ্রামে
-
+ 
 এখানে this = window (ব্রাউজারে) বা globalThis (Node.js)
 
 যতক্ষণ প্রোগ্রাম চলে, ততক্ষণ GEC বেঁচে থাকে.
@@ -132,6 +132,34 @@ function three() {
 one();
 console.log('finally call it. this is a under of GEC.');
 
+const lll = 12;
+function first () {
+    const x = 33;
+    second();
+    console.log(x); // last this: 33;
+}
+
+function second () {
+    const z = 55;
+    console.log(lll + z); // first this: 67;
+}
+
+first();
+
+
+// function first() {
+//   const y = 20;
+//   second();
+//   console.log(y);
+  
+// }
+
+// function second() {
+//   const z = 30;
+//   console.log(x + z);
+// }
+
+// second();
 
 
 // hoisting: hoisting is a javacript value execute. this take top under scope. 

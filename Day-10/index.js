@@ -77,7 +77,7 @@ function filterProducts () {
 
         const matchSearch = item.name.toLowerCase().includes(searchValue);
         const matchSearchMob = item.name.toLowerCase().includes(searchValueMob);
-
+        
         return matchCategories && matchSearch && matchSearchMob;
     });
 
