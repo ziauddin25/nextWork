@@ -138,7 +138,6 @@ console.log('finally call it. this is a under of GEC.');
 // var is hiosting but get a undefind. let/const refError, tdz- temporry dead zone. funcion hoisting is clear but func expressition not hiosting. 
 
 console.log(v);
-
 var v = 69;
 
 // console.log(l); // refError. so, let don't hoisting. 
@@ -152,17 +151,125 @@ function sayFunc () {
     console.log('say func):');
 };
 
-varFunc(); // here show typeError.
-var varFunc = function() {
-    console.log('var func):');
+// varFunc(); // here show typeError.
+// var varFunc = function() {
+//     console.log('var func):');
+// }
+
+// constFunc(); // here show refError.
+// const constFunc = function() {
+//     console.log('var func):');
+// }
+
+
+// last attmept: day-02
+
+// scope: 
+const name001 = 'abul baser';
+
+function sayName () {
+    const name001 = 'john doe';
+
+    console.log(name001); // this is a func scope.
+};
+
+sayName();
+
+console.log(name001);
+
+console.log(lll);
+var lll = 90;
+let xx = 99;
+{
+    var lll = 809;
+    let xx = 999;
 }
 
-varFunc(); // here show typeError.
-var varFunc = function() {
-    console.log('var func):');
+console.log(lll);
+console.log(xx);
+
+const newobj = {
+    name: 'abul joe',
+    age: 99,
+};
+
+const name = newobj;
+name.name = 'kuddus';
+console.log(newobj.name);
+
+function calculate001() {
+    let total;
+  if (true) {
+    total = 100;
+  }
+
+  console.log(total);
 }
 
-constFunc(); // here show refError.
-const constFunc = function() {
-    console.log('var func):');
+calculate001();
+
+const product1 = {
+  price: 100
+};
+
+const product_2 = {...product1};
+product_2.price = 800;
+
+console.log(product1.price);
+console.log(product_2.price);
+
+// console.log(username);
+const username = "Zia";
+console.log(userName);
+
+
+function calculate001 () {
+    let total;
+    if (true) {
+        total = 100;
+    }
+
+    console.log(total);
 }
+
+calculate001();
+
+const user1 = {
+  name: "Zia",
+  address: {
+    city: "Dhaka"
+  },
+  age: 44
+};
+
+const user2 = { ...user1, address: {...user1.address} }; // shallow 
+// console.log(user2.address.city);
+
+
+user2.name = "Rahim";
+user2.address.city = "Chittagong";
+user2.age = 66;
+console.log(user1.name);
+console.log(user1.address.city);
+console.log(user1.age);
+
+
+// 1. দুইটি output কী হবে?
+// 2. user2-এর পরিবর্তনে user1 কেন প্রভাবিত হচ্ছে?
+// 3. এমনভাবে code fix করুন যেন user2-এর কোনো পরিবর্তন user1-কে প্রভাবিত না করে।
+
+
+const number = [1,2,3,4,5,6,7,8,9,10,22];
+const numberEven = [];
+function isEven () {
+    for (let i = 0; i < number.length; i++) {
+        let x = number[i];
+        if (x % 2 === 0) {
+            numberEven.push(x);
+        }
+    }
+};
+
+isEven();
+console.log(numberEven);
+
