@@ -1,3 +1,5 @@
+import {calculate, calculateDiscount,calculateTax} from './calculate.js';
+import { debounce, throttle } from './utils.js';
 const st = /hello/;
 st.test('hello josef!');
 console.log(st.test('Hello jose!'));
@@ -164,3 +166,258 @@ if (results === true) {
     console.log('no valid!');
     
 }
+
+
+// last attempt:
+
+console.log(calculate(55, 68));
+console.log(calculateDiscount(600, 15));
+console.log(calculateTax(800, 2));
+
+const frontend = ['HTML', 'CSS', 'JAVASCRIPT', 'REACT', 'NEXT.JS', 'TAILWINDCSS'];
+const backend = ['PYTHON', 'NODE.JS', 'EXPRESS', 'RUST', 'JAVA', 'LARAVAL', 'GO', 'MYSQL'];
+const skills = [...frontend, ...backend];
+console.log(skills);
+
+
+function calculateTotal (...numbers) {
+    return numbers.reduce((total, number)=> {
+        return total + number;
+    },0)
+}
+
+const cal = calculateTotal(30, 50, 60, 77, 88, 90);
+console.log(cal);
+
+
+function totalPrice (...prices) {
+    return prices.reduce((total, price)=>  total + price,0)
+};
+
+console.log(totalPrice(400, 500, 700, 800));
+
+
+const arrDes = [
+    {
+        id: '009',
+        name: 'abul borkat',
+        age: 77
+    },
+    {
+        id: '010',
+        name: 'borkat',
+        age: 78
+    },
+    {
+        id: '011',
+        name: 'borkat ullah',
+        age: 79
+    },
+    {
+        id: '012',
+        name: 'abul borkat ullah abul',
+        age: 99
+    },
+    {
+        id: '013',
+        name: 'abul borkat abul',
+        age: 33
+    },
+];
+
+const [first, second, , fourth ] = arrDes;
+console.log(second);
+// console.log(name);
+console.log(arrDes);
+console.log(fourth);
+
+const employee = {
+  name: "Zia",
+  address: {
+    city: "Dhaka",
+    country: "Bangladesh",
+  },
+  role: null
+};
+
+
+const {name, address:{city, country}} = employee; // nested destructring.
+console.log(name);
+console.log(city);
+const add = employee.address.city.dhaka?.lol;
+console.log(add);
+const newRole = employee.role ?? 'backend developer';
+console.log(newRole);
+
+function countDown (number) {
+    if (number === 0) {
+        return;
+    }
+
+    console.log(number);
+    
+    countDown(number - 1)
+}
+
+countDown(5)
+
+
+function factrial (number) {
+    if (number === 0 || number === 1) {
+        return 1;
+    }
+
+    return number * factrial(number - 1)
+}
+
+console.log(factrial(5));
+
+
+function sum (number) {
+    if (number === 0) {
+        return 0;
+    }
+
+    return number + sum(number -1)
+}
+
+console.log(sum(5));
+
+
+const comments = [
+    {
+        id: 1,
+        text: 'greet post!',
+        replies: [
+            {
+                id:2,
+                text: 'thank you!',
+                replies: [
+                    {
+                        id:3,
+                        text: 'Welcome!',
+                        replies: [
+                            {
+                                id: 4,
+                                text:'have a great day!',
+                                replies: [],
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+];
+
+function commentsPrint (comments) {
+    comments.forEach(comment => {
+        console.log(comment.text);
+        
+        if (comment.replies.length > 0) {
+            commentsPrint(comment.replies)
+        }
+    });
+}
+
+commentsPrint(comments);
+
+
+const inputText = document.getElementById('input-text');
+function fetchText (query) {
+    console.log(query);
+}
+
+const debouncedSearch = debounce(fetchText, 500);
+inputText.addEventListener('input', function (e){
+    debouncedSearch( e.target.value)
+    // console.log(value);
+})
+
+
+function handleScroll () {
+    console.log('scroll:', window.scrollY);
+}
+
+const throttleScroll = throttle(handleScroll, 500);
+window.addEventListener('scroll', throttleScroll)
+
+
+const newData = {
+    name: 'antor barmon',
+    age: 99,
+    email: 'antorbarmon996@gmail.com'
+}
+
+const jsonString = JSON.stringify(newData);
+console.log(jsonString);
+
+const jsonData = `{
+    "name": "antor chandra barmon",
+    "age":88,
+    "mail":"antorbarmon99@gmail.com"
+}`;
+
+const jsonParse = JSON.parse(jsonData);
+console.log(jsonParse);
+
+// tasks: 
+
+const inputProduct = document.getElementById('input-product');
+function productsFetch (query) {
+    console.log('searchProducts:', query);
+    
+}
+
+const searchProducts = debounce(productsFetch, 500);
+inputProduct.addEventListener('input', function (event) {
+    searchProducts(event.target.value)
+});
+
+
+
+const deepObj = {
+    name: 'alfred antor',
+    age: 66,
+    mail:'alfred999@gmail.com',
+    role: 'backend developr',
+    address: {
+        city: 'dhaka',
+        area: 'mirpur',
+        road: '55/77 pallabi road'
+    }
+};
+
+function deepCopy(object) {
+  const deepNew = structuredClone(object);
+  console.log(deepNew);
+}
+
+deepCopy((deepObj));
+
+function getNestedValue(object, path) {
+    let keys = path.split('.');
+
+    let current = object;
+    for (const key of keys) {
+        if (current == null) return undefined;
+
+        current = current[key]
+        
+    }
+
+    return current;
+}
+
+const user = {
+  profile: {
+    address: {
+      city: "Dhaka",
+    },
+  },
+};
+
+// const userNew = structuredClone(user);
+// console.log(userNew.profile.address.city);
+
+console.log(getNestedValue(user, "profile.address.city"));

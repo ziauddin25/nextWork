@@ -1,0 +1,13 @@
+.img {
+    height: 300px;
+    width: 250px;
+    border-radius: 16px;
+}
+
+.card {
+    background: #1F3123;
+    /* width: 100%; */
+    border-radius: 16px;
+    padding: 12px;
+    color: white;
+}
