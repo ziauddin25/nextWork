@@ -17,6 +17,8 @@ import {ThemeProvider, useTheme} from './context/ThemeContext.tsx';
 import Sidebar from './components/dashboard/Sidebar.tsx';
 import Header from './components/dashboard/Header.tsx';
 import Dashboard from './components/dashboard/Dashboard.tsx';
+import Page from './components/react-practice/day-1/page.tsx'
+import Page2 from './components/react-practice/day-2/page.tsx'
 
 
 const usersData = {
@@ -93,30 +95,32 @@ function App() {
   };
 
   return (
-    <UserContext.Provider value={userValue}>
-      <div className="container">
-        <Practice usersData={usersData} />
-        <Toolbar onPlayMovie={() => alert('Playing!')} onUploadImage={() => alert('Uploading!')} />
-        {/* <Dashboard product={product} handleBuy={handleBuy}/> */}
-        <State />
-        <UserList calculateDiscount={calculateDiscount} />
-        <MovieWatch />
-        <LiftingStateUp />
-        <h2 className="">Products Dashboard</h2>
-        <ProductsSearch searchText={searchText} onSearchChange={setSearchText}/>
-        <ProductsList products={filterProducts}/>
-        <TotalPrice totalPrice={totalPrice} />
-        <QuantityControls onIncrease={onIncrease} onDecrease={onDecrease} />
-        <Forms />
-        <LiveClock />
-        <UserSearch />
-        {/* <UserDashboard /> */}
-        {/* <TodoMain /> */}
-        <ThemeProvider>
-          <MainLayout />
-        </ThemeProvider>
-      </div>
-    </UserContext.Provider>
+    // <UserContext.Provider value={userValue}>
+    //   <div className="container">
+    //     <Practice usersData={usersData} />
+    //     <Toolbar onPlayMovie={() => alert('Playing!')} onUploadImage={() => alert('Uploading!')} />
+    //     <State />
+    //     <UserList calculateDiscount={calculateDiscount} />
+    //     <MovieWatch />
+    //     <LiftingStateUp />
+    //     <h2 className="">Products Dashboard</h2>
+    //     <ProductsSearch searchText={searchText} onSearchChange={setSearchText}/>
+    //     <ProductsList products={filterProducts}/>
+    //     <TotalPrice totalPrice={totalPrice} />
+    //     <QuantityControls onIncrease={onIncrease} onDecrease={onDecrease} />
+    //     <Forms />
+    //     <LiveClock />
+    //     <UserSearch />
+    //     <ThemeProvider>
+    //       <MainLayout />
+    //     </ThemeProvider>
+    //     <Page />
+    //   </div>
+    // </UserContext.Provider>
+    <div className="container">
+      <Page />
+      <Page2 />
+    </div>
   )
 }
 
