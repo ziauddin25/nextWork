@@ -552,3 +552,278 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
+const button = document.querySelector('.delete-btn')
+const card = button.closest('.card');
+
+console.log(card);
+button.textContent = 'added this:'
+
+// const container = document.querySelector('.container');
+// container.innerHTML = `
+//     <h2>Welcome</h2>
+//   <p>Learning DOM</p>
+// `;
+
+const heading = document.createElement("h4");
+
+heading.textContent = "Hello JavaScript";
+console.log(heading);
+card.append(heading);
+
+const oldElement = document.querySelector('.old-element');
+const newElement = document.createElement('p');
+newElement.textContent = 'whatsupppp bro';
+oldElement.replaceWith(newElement);
+
+// heading.remove();
+
+const parent = document.querySelector(".parent");
+const child = document.querySelector(".child");
+// parent.removeChild(child);
+parent.style.cssText = `
+  background: blue;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+`;
+
+
+// async function dataCalling() {
+//     try {
+//         const [orders, products, users] await Promise.all ()
+        
+//     } catch (error) {
+//         console.log(error);
+        
+//     }
+// }
+
+
+//challenges:
+
+function calculation (a,b, operator) {
+    switch (operator) {
+        case '+':
+            return a + b;
+        case '-':
+            return a -b;
+        case '*':
+            return a * b;
+        case '/':
+            return a === 0 ?'Cannot divide by zero!' : a/b;
+        default:
+            return 'Invalid number!';
+    }
+}
+
+console.log(calculation(44, 55, '+'));
+console.log(calculation(44, 55, '*'));
+console.log(calculation(44, 55, '/'));
+
+function reverseString (str) {
+    return str.split('').reverse().join('');
+};
+
+console.log(reverseString('abul'));
+
+const numbers = [33, 66, 44, 12, 22, 59];
+const sorted = numbers.sort((a, b)=> a - b);
+console.log(sorted);
+const descending  = sorted.sort((a,b)=> b-a);
+console.log(descending );
+const maxNumber = Math.max(...numbers);
+const minNumber = Math.min(...numbers);
+console.log(maxNumber);
+console.log(minNumber);
+
+const prodcts = [
+  { title: "Laptop", price: 50000 },
+  { title: "Mouse", price: 800 },
+  { title: "Keyboard", price: 1500 }
+];
+
+const totalPrice = prodcts.reduce((total, item)=> {
+    return total + item.price;
+},0);
+console.log(totalPrice);
+
+
+function discountCalculate (price,discount) {
+    return price - (price * discount /100);
+}
+
+console.log(discountCalculate(500, 5));
+
+function taxCalculate (price, tax) {
+    return price * tax /100;
+}
+
+console.log(taxCalculate(500, 5));
+
+function getGrade (mark) {
+    if (mark >= 80) {
+        return 'A+'
+    } else if (mark >=75) {
+        return 'A';
+    }
+    else if (mark >=65) {
+        return 'A-';
+    }else if (mark >=55) {
+        return 'B';
+    }else if (mark >=45) {
+        return 'D';
+    }else if (mark >=33) {
+        return 'Pass';
+    } else {
+        return 'Fail'
+    }
+};
+
+console.log(getGrade(78));
+
+const nums = [11, 33, 22, 88, 55, 14, 89, 44];
+const evenNums = [];
+
+function isEven() {
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] % 2 === 0) {
+            evenNums.push(nums[i])
+        }
+        
+    }
+}
+
+isEven();
+console.log(evenNums);
+
+
+function isPalindrome (text) {
+    let left = 0;
+    let right = text.length - 1;
+
+    while (left < right) {
+        if (text[left] !== text[right]) {
+            return 'NO!'
+        }
+
+        left++;
+        right--;
+    }
+
+    return 'This is palindrome!'
+}
+
+console.log(isPalindrome('abal'));
+
+function findLarge () {
+    let numbers = [1,2,33,4,5,66,77,22];
+    let largeNumbers = numbers[0];
+
+    for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] > largeNumbers) {
+            largeNumbers = numbers[i]
+        }
+        
+    }
+
+    return largeNumbers;
+}
+
+console.log(findLarge());
+
+
+function convertTemperature (celcius, fahrenheit) {
+    const frh = (celcius * 9/5)+32;
+    console.log(frh);
+    
+    const cel = (fahrenheit -32) * 9/5;
+    console.log(cel);
+    
+}
+
+convertTemperature(55, 66);
+
+function calculateAge (birthday) {
+    const currentYear = new Date().getFullYear();
+
+    const finalAge = currentYear - birthday;
+    return finalAge;
+}
+
+console.log(calculateAge(2004));
+
+
+function formatName (first_name, last_name) {
+    const userName = `${first_name} ${last_name}`;
+
+    return userName;
+}
+
+console.log(formatName('abul islam', 'abul'));
+
+function calculateShipping(order, area) {
+    if (order >=10000) {
+        return area === 'dhaka' ? 'Shipping Free!' : 'Shipping Free!';
+    } else if (order >=5000) {
+        return area === 'dhaka' ? 50 : 80;
+    } else {
+        return area === 'dhaka' ? 80 : 120;
+    }
+}
+
+console.log(calculateShipping(4600, 'others'));
+
+const fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
+const frequency  = fruits.reduce((acc, fruit) => {
+    acc[fruit] = (acc[fruit] || 0) + 1;
+
+    return acc;
+}, {}); 
+
+console.log(frequency);
+
+const sortPrice = prodcts.sort((a, b) => {
+    return a.price - b.price;
+});
+
+console.log(sortPrice);
+
+const carts = [
+  { id: 1, title: "Laptop", price: 50000, quantity: 1 },
+  { id: 2, title: "Mouse", price: 800, quantity: 2 }
+];
+
+const totalItems = carts.reduce((total, item)=> {
+    return total + item.quantity;
+},0);
+console.log(totalItems);
+
+const ttlPrice = carts.reduce((total, item)=> {
+    return total + item.price;
+}, 0);
+console.log(ttlPrice);
+
+
+function formValidations (name, email, password) {
+    let errors = {};
+
+    if (!name.trim()) {
+        return errors.name = 'Name is required!'
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return errors.email = 'Invalid email';
+    }
+
+    if (password.length < 8) {
+        return errors.password = 'Minimum 8 characters required';
+    }
+
+    return {
+        isvalid:Object.keys(errors).length === 0,
+        errors
+    }
+};
+
+console.log(formValidations('alfred josef', 'josef0009996@gmail.com', '555666333'));

@@ -1,3 +1,5 @@
+import { debounce, throttle } from "./utils.js";
+
 const global = 'hello!';
 
 function outer() {
@@ -217,3 +219,93 @@ function fourth () {
 
 first();
 
+
+
+//last attmept: practices
+//closures:
+function counter () {
+    let count = 1;
+
+    return function () {
+        return count++;
+    }
+
+};
+
+const results = counter();
+console.log(results());
+console.log(results());
+console.log(results());
+
+// event loop:
+
+console.log('first!');
+setTimeout(() => {
+    console.log('timeout data!');
+}, 0);
+
+Promise.resolve().then(()=> {
+    console.log('promise call!');
+})
+console.log('last!');
+
+// type coercion
+
+console.log('55' + 55);
+console.log('66' - 65);
+console.log(true + 1);
+console.log(false - 2);
+console.log(null + 1);
+console.log([] + []);
+
+// array ref:
+const arr = [1,2,3];
+const newArr =  arr;
+newArr.push(4);
+console.log(arr);
+console.log(newArr);
+
+// challenges:
+const inputSearch = document.getElementById('input-search');
+function productsFetch (query) {
+    console.log('searchProducts:', query);
+    
+}
+
+const searchProducts = debounce(productsFetch, 500);
+inputSearch.addEventListener('input', function (event) {
+    searchProducts(event.target.value)
+});
+
+function throttleScroll () {
+    console.log('scroll:', window.scrollY);
+}
+
+const throttleData = throttle(throttleScroll, 500);
+window.addEventListener('scroll', throttleData);
+
+const products = [
+  { name: "Laptop", category: "Electronics" },
+  { name: "Phone", category: "Electronics" },
+  { name: "Shirt", category: "Fashion" },
+  { name: "Shoes", category: "Fashion" },
+  { name: "Book", category: "Education" },
+];
+
+const allProductsByCate = products.reduce((acc, item)=> {
+    if (!acc[item.category]) {
+        acc[item.category] = [];
+    }
+
+    acc[item.category].push(item);
+
+    return acc;
+},{});
+
+console.log(allProductsByCate);
+
+const electronicsProducts = products.filter((item)=> {
+    return item.category === 'Electronics'
+});
+console.log(electronicsProducts);
+console.log('lol');
