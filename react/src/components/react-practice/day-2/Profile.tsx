@@ -12,4 +12,4 @@ export default function Profile () {
             <h3 className="">Welcome! {user?.name}</h3>
         </div>
     )
-};
+}; 
