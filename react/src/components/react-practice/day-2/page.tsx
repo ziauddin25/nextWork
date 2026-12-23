@@ -1,14 +1,18 @@
 import UserContext from "../day-2/context/UserContext";
-import DataFetching from "./DataFetching";
-import Navbar from "./Navbar";
-import Profile from "./Profile";
+import Dashboard from "./components/Dashboard";
+import DataFetching from "./components/DataFetching";
+import Navbar from "./components/Navbar";
+import Profile from "./components/Profile";
 
 export default function page () {
     return (
-        <UserContext>
+        // <UserContext>
+        <>
             <DataFetching />
             <Navbar />
             <Profile />
-        </UserContext>
+            <Dashboard />
+        </>
+        // </UserContext>
     )
 }

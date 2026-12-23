@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import UserContext from "../day-2/context/UserContext"
+import UserContext from "../context/UserContext"
 
 export default function Navbar () {
     const context = useContext(UserContext);

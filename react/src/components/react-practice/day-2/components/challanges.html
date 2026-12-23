@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const string = 'javascript';
+        const reverseString = string.split('').reverse().join('');
+        console.log(reverseString);
+        for (let i = 0; i < string.length; i++) {
+            console.log(string[i]);
+        }
+
+        let i = 10;
+        while (i > 1) {
+            i--;
+
+            console.log(i);
+            
+        }
+
+        let str = 'javascript';
+        let x = str.length - 1;
+        let revrseStr = '';
+        while (x >= 0) {
+            revrseStr+= str[x]
+            x--;          
+        }
+        console.log(revrseStr);
+
+        function findLargest(numbers) {
+            let largeNumber = 0;
+
+            for (let i = 0; i < numbers.length; i++) {
+                if (numbers[i] > largeNumber) {
+                    largeNumber = numbers[i]
+                }
+                
+            }
+            console.log(largeNumber);
+            
+        }
+        findLargest([22, 4, 33, 55, 69]);
+
+        function findLrg(numbers) {
+            const large = Math.max(...numbers);
+            console.log(large);
+            
+        }
+
+        findLrg([99, 44, 55])
+        
+        const strr = 'javascript';
+        const strSplit = strr.split(); // it's convert string to array. join convert to arr to string.
+        console.log(strSplit);
+
+        function sortNumbers (numbers) {
+            const sort = numbers.sort((a,b)=> {return a - b} );
+            console.log(sort);
+            
+        } 
+        sortNumbers([9990, 4, 333, 22000, 44, 5,0]);
+
+        function removeDuplicates (arr) {
+            return [...new Set(arr)]
+        };
+
+        console.log(removeDuplicates([0,9,0,0,0,0,0,6,6,6,6,6,5,6,5,5,5,4,4,45,5,4,66]));
+
+        function countCharacters (str) {
+            const count = [...str].reduce((acc, chr) => {
+                acc[chr] = (acc[chr] || 0) + 1;
+
+                return acc;
+
+            },{});
+            console.log(count);
+        };
+        countCharacters('javascript');
+
+        function isPalindrome (str) {
+            const text = str.split('').reverse().join('');
+
+            return str === text;
+        };
+
+        console.log(isPalindrome('madam'));
+        
+        function secondLarge (numbers) {
+            const largNum = [...new Set(numbers)].sort((a,b)=> b-a);
+            return largNum[1] ?? null;
+            
+        } 
+
+        console.log(secondLarge([88, 55, 4, 5]));
+        
+        const users = [
+            { id:1, name: "Zia", age: 22 },
+            { id:2, name: "Rahim", age: 16 },
+            { id:3, name: "Karim", age: 25 },
+            { id:4, name: "Sakib", age: 15 },
+        ];
+        const usersAbove18 = users.filter((item)=> {
+            return item.age > 18;
+        });
+        console.log(usersAbove18);
+        const getUserName = users.map((item)=> {
+            return item.name;
+        });
+        console.log(getUserName);
+        const findUser = users.filter((user)=> {
+            return user.id === 3;
+        });
+        console.log(findUser);
+        
+        const products = [
+            { name: "iPhone", category: "Mobile", price:5666 , quantity:1},
+            { name: "Samsung", category: "Mobile", price:577 , quantity:2},
+            { name: "Dell", category: "Laptop", price:5999 , quantity:3},
+            { name: "HP", category: "Laptop", price:4999 , quantity:2},
+        ];
+
+        const productCat = products.reduce((acc, product)=> {
+            const cat = product.category;
+
+            if (!acc[cat]) {
+                acc[cat] = [];
+            }
+
+            acc[cat].push(product);
+
+            return acc;
+        },{});
+        console.log(productCat); 
+        
+        const totalPrice = products.reduce((total, product)=> {
+            return  total + product.price * product.quantity;
+        },0);
+        console.log(totalPrice);
+
+        const arr1 = [1, 2, 3, 4, 5];
+        const arr2 = [3, 4, 5, 6, 7];
+        const commonElements = arr1.filter((item)=> {
+            return arr2.includes(item)
+        });
+        console.log(commonElements);
+        
+        //fazz/buzz
+
+        function checkNumbers () {
+            for (let i = 1; i <= 30; i++) {
+                if (i % 3 === 0 && i % 5 === 0) {
+                    console.log('FizzBuzz')
+                }
+                else if (i % 3 === 0) {
+                    console.log('Fizz');
+                }else if (i % 5 === 0) {
+                    console.log('Buzz')
+                } else {
+                    console.log(i);
+                }
+            }
+        }
+        checkNumbers();
+
+        function findMissing (arr) {
+            const n = arr.length + 1;
+
+            const expected = (n * (n + 1)) / 2;
+
+            const actual = arr.reduce((sum, i) => sum + i, 0);
+
+            return expected - actual;
+        };
+        console.log(findMissing([1,2,3,4,6,7,8]));
+        
+    </script>
+</body>
+</html>
