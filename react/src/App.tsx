@@ -12,13 +12,14 @@ import QuantityControls from './components/QuantityControls.tsx';
 import Forms from './components/Day-5/Forms.tsx';
 import LiveClock from './components/LiftingStateUp.tsx';
 import UserSearch from './components/UserSearch.tsx';
-import { UserContext } from './context/UserContext.tsx';
+// import { UserContext } from './context/UserContext.tsx';
 import {ThemeProvider, useTheme} from './context/ThemeContext.tsx';
 import Sidebar from './components/dashboard/Sidebar.tsx';
 import Header from './components/dashboard/Header.tsx';
 import Dashboard from './components/dashboard/Dashboard.tsx';
 import Page from './components/react-practice/day-1/page.tsx'
 import Page2 from './components/react-practice/day-2/page.tsx'
+import { UserContext } from './components/react-practice/day-2/context/UserContext.tsx';
 
 
 const usersData = {
@@ -117,10 +118,12 @@ function App() {
     //     <Page />
     //   </div>
     // </UserContext.Provider>
+    <UserContext value={userValue}>
     <div className="container">
       <Page />
       <Page2 />
     </div>
+    </UserContext>
   )
 }
 
